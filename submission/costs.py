@@ -822,9 +822,8 @@ def point(m, D, w=W):
 # The native points this submission declares: for each grid size n = 10^9..10^24, the instance whose padded or
 # copied form has the fewest server work W within S <= 16 n, and the one with the fewest W within the storage cap
 # (31 distinct instances).
-PARAMS = [(16, 5), (20, 7), (23, 5), (23, 9), (27, 11), (29, 5), (29, 7), (32, 13), (33, 9), (35, 15), (36, 9),
-          (36, 15), (40, 17), (41, 11), (41, 17), (43, 13), (45, 19), (46, 13), (51, 15), (52, 23), (53, 17),
-          (53, 23), (56, 17), (56, 25), (60, 19), (61, 27), (64, 21), (65, 29), (66, 21), (70, 23), (74, 25)]
+PARAMS = [(72, 25), (70, 25), (69, 25), (68, 25), (70, 27), (69, 27), (68, 27), (70, 29), (66, 27), (65, 27),
+          (67, 29), (66, 29), (67, 31), (64, 29), (66, 31), (65, 31), (63, 31), (62, 31), (54, 27), (50, 25)]
 
 
 def native_points(grid_sizes=None, cap=None, w=W):

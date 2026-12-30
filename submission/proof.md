@@ -1,9 +1,14 @@
-# Starter submission: finite differences with 4 KiB records
+# Finite differences with 4 KiB records: parameters for the σ = 64 budget and W·P at n = 10^24
 
 > Written against `rules.md` revision 6.4, sections 2 to 8. The
 > scheme is Henzinger–Ragavan's two-server finite-difference construction with odd degree, one 4 KiB record per
-> evaluation point. Every cost below is exact for the circuits described. `costs.py` evaluates the cost theorem
-> (§5) and lists the 31 native points (§6).
+> evaluation point. **This submission is the starter submission's theorem, proof and cost script unchanged, except for
+> the list of native points**: it lists 20 instances `(m, D)` chosen for the `n = 10^24` objectives the starter's
+> selection did not target (the storage budget `S ≤ 64n`, `W·P`, and the `(W, S)` trade-off between the starter's two
+> points). Sections 0–5 and 7 are the starter's text; §4.3's listed-point data (Q table, coverage figures, sampling
+> scope), one sentence of §7, and §6 are updated for the
+> new list. Every cost below is exact for the circuits described. `costs.py` evaluates the cost theorem (§5) and
+> lists the 20 native points (§6).
 
 Notation. `w = 32768` (one block). `C(a, b)` is a binomial coefficient, zero when `b < 0` or `b > a`.
 `V(m, r) = Σ_{s=0..r} C(m, s)`. `[m] = {0, …, m−1}`. For `U ⊆ [m]`, `1_U ∈ {0,1}^m` is its indicator vector and
@@ -280,25 +285,25 @@ The construction is deterministic, so `Q` is a fixed integer for each `(m, D)`; 
   `[0, C(m, D))`):* the 6 larger listed instances `(20, 7)` (`7.75 × 10^4` ranks), `(29, 5)` (`1.19 × 10^5`),
   `(23, 9)` (`8.17 × 10^5`), `(29, 7)` (`1.56 × 10^6`), `(27, 11)` (`1.30 × 10^7`), and `(32, 13)` (`3.47 × 10^8`).
 - *Covered by uniform structural construction (plus dense witness-targeted sampling on launch headlines):* every
-  remaining `(m, D)` with `C(m, D) > 50,000` not in the 6 witness-certified instances above (including `(33, 9)` at
+  remaining `(m, D)` with `C(m, D) > 50,000` not in the 6 witness-certified instances above — **this includes all 20
+  instances listed by this submission** (`C(m, D)` from `1.26 × 10^14` at `(50, 25)` to `3.51 × 10^19` at `(72, 25)`) (including `(33, 9)` at
   `3.86 × 10^7` ranks, `(36, 9)` at `9.41 × 10^7` ranks, and all instances with `C(m, D) > 3.5 × 10^8`). On the
   `10^{16}` and `10^{24}` launch instances — `(40, 17)` (`1,500` sampled gates), `(46, 13)` (`1,500` sampled gates),
   `(65, 29)` (`800` sampled gates), and `(74, 25)` (`800` sampled gates) — dense state-stratified and
-  `(p, t, j)`-targeted sampling found `0` candidate removable gates and `0` absorbable NOTs. No all-`(m, D)` analytic
-  proof is claimed that rules out an isolated multi-step arithmetic coincidence at arbitrary unverified sizes.
+  `(p, t, j)`-targeted sampling found `0` candidate removable gates and `0` absorbable NOTs (these sampling runs were
+  made for the starter submission on its launch instances; no new sampling is claimed for the 20 instances listed
+  here, which rely, as the starter's other large instances do, on the uniform construction and on the exhaustive and
+  branch-coverage evidence below). No all-`(m, D)` analytic proof is claimed that rules out an isolated multi-step arithmetic coincidence at arbitrary unverified sizes.
 
-**Exact `Q(m, D)` values for the 31 listed points:**
+**Exact `Q(m, D)` values for the 20 listed points:**
 
 | `(m, D)` | `Q(m, D)` | `(m, D)` | `Q(m, D)` | `(m, D)` | `Q(m, D)` | `(m, D)` | `Q(m, D)` |
 |---|---:|---|---:|---|---:|---|---:|
-| (16, 5) | 766 | (20, 7) | 1,597 | (23, 5) | 1,486 | (23, 9) | 2,670 |
-| (27, 11) | 4,380 | (29, 5) | 2,220 | (29, 7) | 3,449 | (32, 13) | 7,561 |
-| (33, 9) | 6,051 | (35, 15) | 10,004 | (36, 9) | 7,200 | (36, 15) | 10,865 |
-| (40, 17) | 15,184 | (41, 11) | 11,520 | (41, 17) | 16,197 | (43, 13) | 15,057 |
-| (45, 19) | 21,703 | (46, 13) | 17,295 | (51, 15) | 24,725 | (52, 23) | 33,922 |
-| (53, 17) | 30,430 | (53, 23) | 35,806 | (56, 17) | 34,445 | (56, 25) | 42,492 |
-| (60, 19) | 44,373 | (61, 27) | 55,311 | (64, 21) | 55,917 | (65, 29) | 67,348 |
-| (66, 21) | 59,931 | (70, 23) | 73,455 | (74, 25) | 89,085 |  |  |
+| (72, 25) | 83,576 | (70, 25) | 78,239 | (69, 25) | 75,526 | (68, 25) | 72,901 |
+| (70, 27) | 81,610 | (69, 27) | 78,597 | (68, 27) | 75,613 | (70, 29) | 83,750 |
+| (66, 27) | 69,702 | (65, 27) | 66,796 | (67, 29) | 73,856 | (66, 29) | 70,644 |
+| (67, 31) | 73,549 | (64, 29) | 64,205 | (66, 31) | 70,064 | (65, 31) | 66,501 |
+| (63, 31) | 59,395 | (62, 31) | 57,208 | (54, 27) | 37,951 | (50, 25) | 30,142 |
 
 **Exhaustive small-case, invariant, and branch-coverage test (rules §8.5).** `costs.small_case_test()`
 exhaustively verifies all **10** cases in `SMALL_CASES` on **every** valid rank `s ∈ [0, C(m, D))` and **every**
@@ -319,17 +324,21 @@ and every valid rank `s ∈ [0, C(m, D))` (covering `(6, 3, 3)` within the exhau
   and helper internals that are not individually tagged — including `lgate` constant/equal-input folds,
   single-argument tables, and polarity choices, `Circuit.gate` canonicalization/deduplication, output negation,
   `_check_multistep_r4b` returns, and `r4b_msb_only` setup — are backed independently by both source-line coverage
-  and Python bytecode instruction-level coverage (`sys.settrace` with `f_trace_opcodes = True`, recording
-  `(co_qualname, f_lasti, f_lineno)` across every `costs.py` function run during `build_unrank` and `build_query`,
-  including `lgate` and `Circuit.gate`):
-  - *Source lines (`trace.Trace` over `build_unrank` + helpers):* **289** lines executed by the 10 exhaustive
-    `SMALL_CASES` alone vs. **274** lines executed by all 31 listed `PARAMS` (**0** missing lines).
-  - *Bytecode instructions (`sys.settrace` `f_lasti` across all `costs.py` functions):* during `build_unrank`,
-    **2,781** distinct instructions executed by `SMALL_CASES` vs. **2,647** executed by all 31 listed `PARAMS`
-    (**0** missing instructions); during full `build_query`, **2,945** distinct instructions executed by
-    `SMALL_CASES` vs. **2,811** executed by all 31 listed `PARAMS` (**0** missing instructions).
+  and Python bytecode instruction-level coverage. For the 20 instances listed here these were re-measured with
+  Python 3.12's `sys.monitoring` (`LINE` and `INSTRUCTION` events on code objects of `costs.py`, recording source line
+  numbers and `(co_qualname, instruction offset)` pairs, switched on only while `build_unrank`, respectively the whole
+  `build_query`, runs; the measurement script is described in the submission note). Measured the same way for both
+  sets:
+  - *During `build_unrank`:* **305** source lines and **2,530** distinct instructions executed by the 10 exhaustive
+    `SMALL_CASES` alone vs. **290** lines and **2,419** instructions executed by all 20 listed `PARAMS`
+    (**0** missing lines, **0** missing instructions).
+  - *During full `build_query`:* **322** lines and **2,668** instructions for `SMALL_CASES` vs. **307** lines and
+    **2,557** instructions for the 20 listed `PARAMS` (**0** missing lines, **0** missing instructions).
+  (The starter submission reported, for its own 31 points and with `trace.Trace` / `sys.settrace` opcode tracing,
+  289 vs. 274 lines and 2,781 vs. 2,647 / 2,945 vs. 2,811 instructions, also with nothing missing; the absolute
+  numbers differ only because of the measurement tool.)
 - *Executable subset assertion:* `costs.branch_coverage_report(SMALL_CASES, PARAMS)` — invoked and asserted inside
-  `costs.small_case_test()` — verifies mechanically that the set of rule-level tags fired by all 31 listed
+  `costs.small_case_test()` — verifies mechanically that the set of rule-level tags fired by all 20 listed
   `PARAMS` is a subset of the set fired by the 10 exhaustive `SMALL_CASES` alone (`missing == []`).
 
 | Exhaustive `(m, D)` | `C(m, D)` | Masks `2^m` | Output checks | New construction branches covered |
@@ -343,26 +352,26 @@ and every valid rank `s ∈ [0, C(m, D))` (covering `(6, 3, 3)` within the exhau
 
 **Per-branch coverage report (`costs.branch_coverage_report()`, asserted inside `small_case_test()`):**
 
-| Construction branch | Exhaustive firings (`SMALL_CASES`) | Listed `PARAMS` firings (31 pts) | Exhaustive `(m, D)` cases firing it |
+| Construction branch | Exhaustive firings (`SMALL_CASES`) | Listed `PARAMS` firings (20 pts) | Exhaustive `(m, D)` cases firing it |
 |---|---:|---:|---|
-| `block_hull_collapse` | 8 | 12,651 | `(15,3)`×8 |
-| `carry_kb0` | 523 | 166,971 | `(6,3)`×8, `(7,3)`×16, `(8,3)`×22, … (all 10) |
-| `carry_kb1` | 536 | 155,482 | `(6,3)`×15, `(7,3)`×22, `(8,3)`×29, … (all 10) |
-| `const_zero` | 38 | 485 | `(6,3)`×3, `(7,3)`×3, `(8,3)`×3, … (all 10) |
-| `iv_hull_collapse` | 1 | 188 | `(15,3)`×1 |
-| `rule1_skip_t1` | 63 | 891 | `(6,3)`×3, `(7,3)`×4, `(8,3)`×5, … (all 10) |
-| `rule2_trim_rem_w` | 176 | 14,526 | `(6,3)`×6, `(7,3)`×8, `(8,3)`×10, … (all 10) |
-| `rule3_cap_prefix_skip` | 18 | 2,637 | `(8,3)`×1, `(9,3)`×1, `(10,3)`×1, … (8 cases) |
+| `block_hull_collapse` | 8 | 18,645 | `(15,3)`×8 |
+| `carry_kb0` | 523 | 285,929 | `(6,3)`×8, `(7,3)`×16, `(8,3)`×22, … (all 10) |
+| `carry_kb1` | 536 | 269,874 | `(6,3)`×15, `(7,3)`×22, `(8,3)`×29, … (all 10) |
+| `const_zero` | 38 | 558 | `(6,3)`×3, `(7,3)`×3, `(8,3)`×3, … (all 10) |
+| `iv_hull_collapse` | 1 | 236 | `(15,3)`×1 |
+| `rule1_skip_t1` | 63 | 753 | `(6,3)`×3, `(7,3)`×4, `(8,3)`×5, … (all 10) |
+| `rule2_trim_rem_w` | 176 | 20,144 | `(6,3)`×6, `(7,3)`×8, `(8,3)`×10, … (all 10) |
+| `rule3_cap_prefix_skip` | 18 | 2,757 | `(8,3)`×1, `(9,3)`×1, `(10,3)`×1, … (8 cases) |
 | `rule3_only_msb_ge` | 1 | 0 | `(6,3)`×1 |
-| `rule4_normal_kb0` | 346 | 153,813 | `(6,3)`×5, `(7,3)`×8, `(8,3)`×11, … (all 10) |
-| `rule4_normal_kb1` | 335 | 143,015 | `(6,3)`×7, `(7,3)`×11, `(8,3)`×16, … (all 10) |
-| `rule4b_1step_kb0` | 13 | 969 | `(6,3)`×1, `(7,3)`×1, `(8,3)`×1, … (all 10) |
-| `rule4b_1step_kb1` | 15 | 1,071 | `(6,3)`×1, `(7,3)`×1, `(8,3)`×1, … (all 10) |
-| `rule4b_multistep_kb1` | 2 | 520 | `(14,7)`×2 |
-| `rule4b_pend_skip` | 4 | 3,339 | `(14,7)`×4 |
-| `rule5_guarded` | 222 | 15,385 | `(6,3)`×7, `(7,3)`×10, `(8,3)`×13, … (all 10) |
+| `rule4_normal_kb0` | 346 | 271,286 | `(6,3)`×5, `(7,3)`×8, `(8,3)`×11, … (all 10) |
+| `rule4_normal_kb1` | 335 | 252,652 | `(6,3)`×7, `(7,3)`×11, `(8,3)`×16, … (all 10) |
+| `rule4b_1step_kb0` | 13 | 1,315 | `(6,3)`×1, `(7,3)`×1, `(8,3)`×1, … (all 10) |
+| `rule4b_1step_kb1` | 15 | 1,752 | `(6,3)`×1, `(7,3)`×1, `(8,3)`×1, … (all 10) |
+| `rule4b_multistep_kb1` | 2 | 1,037 | `(14,7)`×2 |
+| `rule4b_pend_skip` | 4 | 8,908 | `(14,7)`×4 |
+| `rule5_guarded` | 222 | 20,877 | `(6,3)`×7, `(7,3)`×10, `(8,3)`×13, … (all 10) |
 | `rule5_t1_dom` | 12 | 0 | `(6,3)`×2, `(7,3)`×2, `(8,3)`×2, … (6 cases) |
-| `rule5_unguarded` | 17 | 32 | `(6,3)`×2, `(7,3)`×2, `(8,3)`×2, … (all 10) |
+| `rule5_unguarded` | 17 | 20 | `(6,3)`×2, `(7,3)`×2, `(8,3)`×2, … (all 10) |
 | `rule5b_final_p1` | 2 | 0 | `(6,3)`×1, `(7,3)`×1 |
 | `rule5b_skip_or_above` | 1 | 0 | `(7,3)`×1 |
 | `rule5b_stay1` | 2 | 0 | `(6,3)`×1, `(7,3)`×1 |
@@ -397,17 +406,29 @@ with perfect correctness and perfect privacy. These are exact values, not bounds
 
 ## 6. Native points
 
-`costs.py` declares 31 instances `(m, D)`. For each grid size `10^9, …, 10^24`, they include the instance whose
-padded or copied form (applied by the board, rules §5) has the fewest `W` within `S ≤ 16n`, and the one with the
-fewest `W` within the storage cap:
+`costs.py` declares 20 instances `(m, D)`, all for the grid size `n = 10^24`:
 
-    (16,5) (20,7) (23,5) (23,9) (27,11) (29,5) (29,7) (32,13) (33,9) (35,15) (36,9) (36,15) (40,17)
-    (41,11) (41,17) (43,13) (45,19) (46,13) (51,15) (52,23) (53,17) (53,23) (56,17) (56,25) (60,19)
-    (61,27) (64,21) (65,29) (66,21) (70,23) (74,25)
+    (72,25) (70,25) (69,25) (68,25) (70,27) (69,27) (68,27) (70,29) (66,27) (65,27)
+    (67,29) (66,29) (67,31) (64,29) (66,31) (65,31) (63,31) (62,31) (54,27) (50,25)
 
-For example, `(18, 7)` is not listed, but `(16, 5)` at `n0 = w·4368 ≈ 1.43·10^8` copied seven times gives the
-fewest `W` within `16n` at `10^9`. `(74, 25)` at `n0 ≈ 1.15·10^24` gives the fewest `W` within the cap at `10^24`:
-`W = 883,749,491,515,588,682`. No direct sums are nominated.
+The starter submission selected, for each grid size, the instance with the fewest `W` within `S ≤ 16n` and the one
+with the fewest `W` within the storage cap; at `10^24` these are `(65, 29)` and `(74, 25)`. The theorem holds for
+every odd `D` with `3 ≤ D ≤ m/2`, and other instances are better for other `10^24` objectives. The 20 listed here are
+the instances (among all `16 ≤ m ≤ 100`, odd `3 ≤ D ≤ m/2`, `10^18 ≤ n0 ≤ 10^27`, converted by pad or copies as the
+board does) that lie on the `(W, S)` trade-off between the starter's two points or below `S ≤ 16n`, and that a local
+replay of §6.1 admits against the starter's points. In particular:
+
+- `(69, 27)` has `n0 = w·C(69, 27) = 366518520143081162407936 < n`, so the board uses `k = ⌈n/n0⌉ = 3` copies. Per
+  copy: `S_j = w·2^69 = 19342813113834066795298816`, `R_j = V(69, 13) = 49695922350784`, `G_A,j = 69`,
+  `G_P,j = w·Z(69, 27) = 498444610258674495499272192`, `C_q,j = 69`, `C_a,j = w·V(69, 13) = 1628435983590490112`,
+  `G_Q = Q(69, 27) = 78597`. After the copies conversion (checked with the protected `depir_point` checker):
+  `W = 4885307950771470543`, `S = 58028439341502200385896448` (`≈ 58.0n ≤ 64n`), `C = 4885307950771470405`,
+  `L = 19541380890853012436`, `P = 1553362270117525686883713024`. This is the fewest `W` within `S ≤ 64n` and the
+  smallest `W·P` among all instances of the theorem at `10^24`.
+- `(72, 25)` (copies, `S ≈ 309n`) has `W = 1.25·10^18` and `(70, 29)` (pad, `S ≈ 38.7n`) has `W = 8.32·10^18`; the
+  others fill the `(W, S)` front between `S ≈ 8.9n` and `S ≈ 309n`.
+
+No direct sums are nominated.
 
 ## 7. Relation to published work
 
@@ -415,7 +436,8 @@ fewest `W` within `16n` at `10^9`. `(74, 25)` at `n0 ≈ 1.15·10^24` gives the 
   Quasilinear Space* (EUROCRYPT 2026; ePrint 2025/2008): Construction 3.1 / Fig. 3 with Theorem 3.8 for odd `D`,
   binary field, truth-table storage, with `w` copies sharing one query as in the authors' record implementation.
 - **What is new here.** The block layout (one 4 KiB record per evaluation point), the explicit circuits and their
-  exact gate counts, and the parameter choices. No new mathematical claim is made.
+  exact gate counts, and the parameter choices (all from the starter submission). This submission adds only the
+  parameter choices of §6. No new mathematical claim is made.
 - **Known improvements, deliberately not claimed.** A cheaper client (about 25% fewer reconstruction gates in the
   project's cube lane), shared heterogeneous Hasse tables (the wy lane, 21–24% fewer `W` within `16n` from `10^12`),
   and answering with a basis of the ball values. These are left to solvers.
