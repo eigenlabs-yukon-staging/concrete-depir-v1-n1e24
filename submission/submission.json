@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^24",
+  "title": "Plain CGKS (planar and cubic, no preprocessing): first points with P = S ~ n at n = 10^24",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "(a) For all integers R >= 2 and lam >= 15 the planar two-server CGKS scheme of proof.md, and (b) for all integers alpha >= 15, beta >= 1, N3 >= 2 the cubic two-server CGKS scheme of proof.md, with the database stored as is and no preprocessing, are perfectly correct and perfectly private, and their per-server quantities and client gate counts match proof.md section 0 and costs.py.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e24",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "plain-cgks",
+          "variant": "planar-and-cube-no-preprocessing",
+          "params": "(a) integers R >= 2, lam >= 15, n0 = R 2^lam; (b) integers alpha >= 15, beta >= 1, N3 >= 2, n0 = 2^alpha 2^beta N3",
+          "costs_sha256": "403eedaa1623a22967844629a55c005f81b26c862bc4e650d60a383c98a07b24",
           "headline_point": {
-            "id": "m74D25",
-            "n0": "1148814341814111297601536",
+            "id": "plainR909494701773L40",
+            "n0": "1000000000000078903246848",
             "s1": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "1000000000000078903246848",
+              "30517578125002407936",
+              "30517578125002407936",
+              "1000000000000078903246848",
+              "1999999999999058294865920",
+              "0",
+              "909494701773",
+              "1099511627776"
             ],
             "s2": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "1000000000000078903246848",
+              "30517578125002407936",
+              "30517578125002407936",
+              "1000000000000078903246848",
+              "1999999999999058294865920",
+              "0",
+              "909494701773",
+              "1099511627776"
             ],
-            "gq": "89085",
-            "gr": "3535024935956504610",
+            "gq": "1818991323781",
+            "gr": "4398046511101",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m74D25",
+            "x": "plainR909494701773L40",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "883749491515588682",
-            "S": "618970019642690137449562112",
-            "C": "883749491515588682",
-            "L": "3535024935956593695",
-            "P": "16038408760501123710179213312"
+            "W": "2999999999999137198112768",
+            "S": "1000000000000078903246848",
+            "C": "2009006329549",
+            "L": "6217037834882",
+            "P": "1000000000000078903246848"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 883749491515588682 at n = 10^24 (pad of m74D25).",
+      "statement": "Server work W = 2999999999999137198112768 at n = 10^24 (pad of plainR909494701773L40).",
       "score": {
-        "numerator": "883749491515588682",
+        "numerator": "2999999999999137198112768",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 618970019642690137449562112 bits at n = 10^24 (pad of m74D25).",
+      "statement": "Per-server storage S = 1000000000000078903246848 bits at n = 10^24 (pad of plainR909494701773L40).",
       "score": {
-        "numerator": "618970019642690137449562112",
+        "numerator": "1000000000000078903246848",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 883749491515588682 bits at n = 10^24 (pad of m74D25).",
+      "statement": "Per-server communication C = 2009006329549 bits at n = 10^24 (pad of plainR909494701773L40).",
       "score": {
-        "numerator": "883749491515588682",
+        "numerator": "2009006329549",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 3535024935956593695 gates at n = 10^24 (pad of m74D25).",
+      "statement": "Client work L = 6217037834882 gates at n = 10^24 (pad of plainR909494701773L40).",
       "score": {
-        "numerator": "3535024935956593695",
+        "numerator": "6217037834882",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 16038408760501123710179213312 units at n = 10^24 (pad of m74D25).",
+      "statement": "Preprocessing P = 1000000000000078903246848 units at n = 10^24 (pad of plainR909494701773L40).",
       "score": {
-        "numerator": "16038408760501123710179213312",
+        "numerator": "1000000000000078903246848",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run small_case_test() (decoder counts, exact redundancy scans, full protocol simulations of both shapes) and emit the declared native points in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 24,
         "pts": [
           {
-            "id": "m74D25",
-            "n0": "1148814341814111297601536",
+            "id": "plainR909494701773L40",
+            "n0": "1000000000000078903246848",
             "s1": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "1000000000000078903246848",
+              "30517578125002407936",
+              "30517578125002407936",
+              "1000000000000078903246848",
+              "1999999999999058294865920",
+              "0",
+              "909494701773",
+              "1099511627776"
             ],
             "s2": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "1000000000000078903246848",
+              "30517578125002407936",
+              "30517578125002407936",
+              "1000000000000078903246848",
+              "1999999999999058294865920",
+              "0",
+              "909494701773",
+              "1099511627776"
             ],
-            "gq": "89085",
-            "gr": "3535024935956504610",
+            "gq": "1818991323781",
+            "gr": "4398046511101",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m74D25",
+          "x": "plainR909494701773L40",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "883749491515588682",
-          "S": "618970019642690137449562112",
-          "C": "883749491515588682",
-          "L": "3535024935956593695",
-          "P": "16038408760501123710179213312"
+          "W": "2999999999999137198112768",
+          "S": "1000000000000078903246848",
+          "C": "2009006329549",
+          "L": "6217037834882",
+          "P": "1000000000000078903246848"
         }
       }
     }
