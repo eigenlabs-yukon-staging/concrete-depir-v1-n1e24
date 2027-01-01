@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^24",
+  "title": "Transversal tiles with binary suffixes at n = 10^24",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "Only for h=16,a=47,e=18,b=12320768,d=1,poly=262183,w=32768,layout=groups,n0=1047372982011970893905920 the protocol in proof.md is perfectly correct and perfectly private for each single server, with exactly the costs in costs.py.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e24",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "group-tiles",
+          "variant": "group-tiles-24",
+          "params": "h=16,a=47,e=18,b=12320768,d=1,poly=262183,w=32768,layout=groups,n0=1047372982011970893905920",
+          "costs_sha256": "4fd594d3456a633c4c6e70f15d02d78774b9fa1c4f40410f08161ec0cf083d31",
           "headline_point": {
-            "id": "m74D25",
-            "n0": "1148814341814111297601536",
+            "id": "group-tiles-24",
+            "n0": "1047372982011970893905920",
             "s1": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "980580510701950350043119616",
+              "913236765844701184",
+              "913236765844701184",
+              "29924942343199168397312",
+              "29924942343198971265024",
+              "1953919175514200447377211392",
+              "197132288",
+              "197132288"
             ],
             "s2": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "980580510701950350043119616",
+              "913236765844701184",
+              "913236765844701184",
+              "29924942343199168397312",
+              "29924942343198971265024",
+              "1953919175514200447377211392",
+              "197132288",
+              "197132288"
             ],
-            "gq": "89085",
-            "gr": "3535024935956504610",
+            "gq": "1036522152",
+            "gr": "591396863",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m74D25",
+            "x": "group-tiles-24",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "883749491515588682",
-            "S": "618970019642690137449562112",
-            "C": "883749491515588682",
-            "L": "3535024935956593695",
-            "P": "16038408760501123710179213312"
+            "S": "980580510701950350043119616",
+            "P": "2934499686216150797420331008",
+            "W": "59849884686398139662336",
+            "C": "394264576",
+            "L": "1627919015"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 883749491515588682 at n = 10^24 (pad of m74D25).",
+      "statement": "W = 59849884686398139662336 at n = 10^24 using the pad conversion for group-tiles-24.",
       "score": {
-        "numerator": "883749491515588682",
+        "numerator": "59849884686398139662336",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 618970019642690137449562112 bits at n = 10^24 (pad of m74D25).",
+      "statement": "S = 980580510701950350043119616 at n = 10^24 using the pad conversion for group-tiles-24.",
       "score": {
-        "numerator": "618970019642690137449562112",
+        "numerator": "980580510701950350043119616",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 883749491515588682 bits at n = 10^24 (pad of m74D25).",
+      "statement": "C = 394264576 at n = 10^24 using the pad conversion for group-tiles-24.",
       "score": {
-        "numerator": "883749491515588682",
+        "numerator": "394264576",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 3535024935956593695 gates at n = 10^24 (pad of m74D25).",
+      "statement": "L = 1627919015 at n = 10^24 using the pad conversion for group-tiles-24.",
       "score": {
-        "numerator": "3535024935956593695",
+        "numerator": "1627919015",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 16038408760501123710179213312 units at n = 10^24 (pad of m74D25).",
+      "statement": "P = 2934499686216150797420331008 at n = 10^24 using the pad conversion for group-tiles-24.",
       "score": {
-        "numerator": "16038408760501123710179213312",
+        "numerator": "2934499686216150797420331008",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Test rank and setup circuits, scan native rank gates and emit exact costs for the declared tuple.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 24,
         "pts": [
           {
-            "id": "m74D25",
-            "n0": "1148814341814111297601536",
+            "id": "group-tiles-24",
+            "n0": "1047372982011970893905920",
             "s1": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "980580510701950350043119616",
+              "913236765844701184",
+              "913236765844701184",
+              "29924942343199168397312",
+              "29924942343198971265024",
+              "1953919175514200447377211392",
+              "197132288",
+              "197132288"
             ],
             "s2": [
-              "618970019642690137449562112",
-              "26969894150256",
-              "26969894150256",
-              "883749491515588608",
-              "74",
-              "15419438740858433572729651200",
-              "74",
-              "883749491515588608"
+              "980580510701950350043119616",
+              "913236765844701184",
+              "913236765844701184",
+              "29924942343199168397312",
+              "29924942343198971265024",
+              "1953919175514200447377211392",
+              "197132288",
+              "197132288"
             ],
-            "gq": "89085",
-            "gr": "3535024935956504610",
+            "gq": "1036522152",
+            "gr": "591396863",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m74D25",
+          "x": "group-tiles-24",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "883749491515588682",
-          "S": "618970019642690137449562112",
-          "C": "883749491515588682",
-          "L": "3535024935956593695",
-          "P": "16038408760501123710179213312"
+          "S": "980580510701950350043119616",
+          "P": "2934499686216150797420331008",
+          "W": "59849884686398139662336",
+          "C": "394264576",
+          "L": "1627919015"
         }
       }
     }
